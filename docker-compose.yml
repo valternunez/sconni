@@ -1,0 +1,8 @@
+services:
+  api:
+    build: .
+    ports:
+      - "8000:8000"
+    volumes:
+      # Mount local data read-only so real data never gets baked into the image
+      - ./data:/app/data:ro

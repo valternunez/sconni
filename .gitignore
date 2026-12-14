@@ -1,0 +1,42 @@
+# Data: never commit real café data (CLAUDE.md rule 4)
+data/**
+!data/**/
+!data/**/.gitkeep
+
+# Generated reports stay out of git unless explicitly promoted
+reports/**
+!reports/.gitkeep
+
+# Per-café private config (demo config is committed under config/)
+config/private/
+
+# Python
+__pycache__/
+*.py[cod]
+.venv/
+*.egg-info/
+build/
+dist/
+.pytest_cache/
+.mypy_cache/
+.ruff_cache/
+.coverage
+htmlcov/
+
+# Notebooks
+.ipynb_checkpoints/
+
+# Env / secrets
+.env
+.env.*
+!.env.example
+
+# Editors / OS
+.vscode/
+.idea/
+.DS_Store
+Thumbs.db
+
+# Claude Code local settings
+.claude/settings.local.json
+CLAUDE.md
