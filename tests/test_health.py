@@ -1,7 +1,7 @@
 from fastapi.testclient import TestClient
 
-from mise import __version__
-from mise.api.main import app
+from sconni import __version__
+from sconni.api.main import app
 
 
 def test_health_returns_ok() -> None:

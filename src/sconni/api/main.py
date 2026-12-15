@@ -2,9 +2,9 @@
 
 from fastapi import FastAPI
 
-from mise import __version__
+from sconni import __version__
 
-app = FastAPI(title="Mise", version=__version__)
+app = FastAPI(title="Sconni", version=__version__)
 
 
 @app.get("/health")

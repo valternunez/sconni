@@ -1,6 +1,6 @@
-# Mise: AI Ops Copilot for Independent Cafés
+# Sconni: AI Ops Copilot for Independent Cafés
 
-> Working name. "Mise" comes from *mise en place*, the chef's habit of prepping everything before service.
+> Name chosen 15 December 2026 (replacing the working name "Mise", which clashes with the popular `mise` dev tool). "Sconni" comes from the scone: short, British, and about the bake-and-prep decisions the product helps with.
 > Revised 14 December 2026: corrected owner background, cut v1 scope, timeline moved to start after the ST447 exam.
 
 ## 1. One-line pitch
@@ -128,7 +128,7 @@ Tools (allowlisted, parameterised — no free-form SQL):
 
 ## 13. Open decisions
 
-- Final name
+- ~~Final name~~ → Sconni (decided 15 Dec 2026)
 - Which real café to pilot with, and how their POS data is exported
 - Frontend weight (Next.js vs lighter)
 - Whether to make it the LSE capstone

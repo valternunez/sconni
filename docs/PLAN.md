@@ -8,7 +8,8 @@ Legend: **[P]** = can run in parallel with the other [P] tasks in the same phase
 ## Phase 0: before January (done or decide-only)
 
 - [x] Repo scaffold: uv, src layout, ruff/mypy/pytest, Dockerfile, compose, Makefile, health endpoint
-- [ ] **Decide name** → rename package, create GitHub repo, push
+- [x] Name decided: **Sconni** (package renamed)
+- [ ] Create GitHub repo + push
 - [x] Pick public datasets (see "Datasets" below)
 - [ ] Add CI (GitHub Actions: lint, mypy, test, docker build) once the repo exists
 
@@ -17,35 +18,35 @@ Legend: **[P]** = can run in parallel with the other [P] tasks in the same phase
 Goal by end of January: `make backtest` prints seasonal-naive WAPE on at least one real public dataset and the synthetic café.
 
 ### 1.1 Canonical schema (do first, everything depends on it)
-`src/mise/ingest/schema.py`
+`src/sconni/ingest/schema.py`
 - One canonical table: `transactions(txn_id, ts, item, category, qty, unit_price)` + `site` metadata (timezone, lat/lon).
 - Validation (pandera or plain checks) and a `to_hourly(transactions) -> hourly(ts_hour, n_transactions, revenue, by-category counts)` aggregator.
 - Decision to make here: **pandas vs polars**. Default: pandas (SHAP/LightGBM ecosystem), DuckDB for heavy SQL.
 - Tests: aggregation correctness, timezone/DST handling (UK clocks change!), empty hours filled with zero.
 
 ### 1.2 Dataset adapters [P]
-`src/mise/ingest/kaggle_bakery.py`, `src/mise/ingest/maven_coffee.py`
+`src/sconni/ingest/kaggle_bakery.py`, `src/sconni/ingest/maven_coffee.py`
 - Download script (Kaggle CLI / manual with instructions; data stays in `data/raw/`, gitignored).
 - Map to the canonical schema; document quirks (e.g. what counts as a "transaction" in each dataset).
 - Tests use tiny hand-written fixture files, never the real data.
 
 ### 1.3 Synthetic café generator [P]
-`src/mise/synth/`
+`src/sconni/synth/`
 - Parameters in YAML: opening hours, base hourly profile, weekday multipliers, annual seasonality, rain/temperature effect, bank-holiday effect, category mix, noise (negative binomial).
 - Output in the canonical schema, so it goes through the same pipeline.
 - Ground truth effects are known, so later we can test that SHAP recovers them. Label all results "synthetic".
 
 ### 1.4 External data [P]
-`src/mise/ingest/weather.py`, `src/mise/ingest/holidays.py`
+`src/sconni/ingest/weather.py`, `src/sconni/ingest/holidays.py`
 - Open-Meteo historical (archive API) with on-disk cache; note forecast-as-known caveat (historical forecast API if feasible).
 - gov.uk bank holidays JSON; for non-UK datasets use the `holidays` package (state the reason for the dependency).
 
 ### 1.5 Seasonal-naive baseline
-`src/mise/models/baseline.py`
+`src/sconni/models/baseline.py`
 - `predict(hourly, origin, horizon)`: same hour, same weekday, last week. Quantiles from empirical residuals of the baseline, so even the baseline returns P10/P50/P90 (rule 3).
 
 ### 1.6 Backtest harness + metrics
-`src/mise/evaluation/`
+`src/sconni/evaluation/`
 - Rolling-origin splitter (train up to origin, forecast next 1–7 days, slide by a week). No random splits.
 - Metrics: WAPE, pinball loss per quantile, interval coverage (P10–P90 should cover ~80%).
 - Model interface (`fit`, `predict_quantiles`) so LightGBM drops in during February.
@@ -78,7 +79,7 @@ Never commit raw files: ship download scripts + instructions.
 Rejected: synthetic Kaggle sets (UK Bakery 1.06M, Chaska, "dirty" cafe), IBM coffee sample (1 month), UCI Online Retail (not food).
 
 ## Open decisions
-- Name (shortlist in progress)
+- ~~Name~~ → Sconni
 - pandas vs polars (1.1)
 - Frontend weight (Feb)
 - Pilot café

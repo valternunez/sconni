@@ -16,10 +16,10 @@ format:
 	uv run ruff format .
 
 dev:  ## API with reload (web added in March)
-	uv run uvicorn mise.api.main:app --reload
+	uv run uvicorn sconni.api.main:app --reload
 
 docker-build:
-	docker build -t mise:dev .
+	docker build -t sconni:dev .
 
 docker-up:
 	docker compose up --build

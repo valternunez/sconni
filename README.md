@@ -1,4 +1,4 @@
-# Mise (working name)
+# Sconni
 
 AI ops copilot for single-site independent cafés: forecasts tomorrow's demand by the hour as ranges, turns it into staffing and prep suggestions, and explains every recommendation in plain English.
 
@@ -12,7 +12,7 @@ Requires [uv](https://docs.astral.sh/uv/) and Docker.
 uv sync                                         # install deps
 uv run pytest                                   # tests
 uv run ruff check . && uv run mypy              # lint + types
-uv run uvicorn mise.api.main:app --reload       # API on :8000
+uv run uvicorn sconni.api.main:app --reload     # API on :8000
 docker compose up --build                       # same, in Docker
 ```
 
