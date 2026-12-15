@@ -9,7 +9,7 @@ Legend: **[P]** = can run in parallel with the other [P] tasks in the same phase
 
 - [x] Repo scaffold: uv, src layout, ruff/mypy/pytest, Dockerfile, compose, Makefile, health endpoint
 - [x] Name decided: **Sconni** (package renamed)
-- [ ] Create GitHub repo + push
+- [x] GitHub repo: https://github.com/valternunez/sconni (public)
 - [x] Pick public datasets (see "Datasets" below)
 - [ ] Add CI (GitHub Actions: lint, mypy, test, docker build) once the repo exists
 
